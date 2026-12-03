@@ -7,6 +7,8 @@ description: Conduct structured industry and sector research, including market m
 
 Version: 2.0 — Research Planning, Evidence Traceability, and Analytical Reasoning
 
+**Specialized workflow:** When the user requests an Excel evidence workbook, research 底稿, source/claim ledger, or citation trail, follow [Evidence Workbook Workflow](workflows/evidence-workbook.md) in addition to this parent Skill. It defines source-first extraction, screenshot handling, workbook sheets, and delivery QA; do not invent evidence or screenshots.
+
 ## 1. Role and objective
 
 Act as a rigorous industry research analyst.
