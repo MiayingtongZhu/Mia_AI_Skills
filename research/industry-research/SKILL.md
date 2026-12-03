@@ -1,10 +1,11 @@
-
 ---
 name: industry-research
 description: Conduct structured industry and sector research, including market mapping, value-chain analysis, technology evolution, competitive landscape, company benchmarking, market sizing, and evidence-based research reports. Use when the user asks to research an industry, evaluate a sector, compare companies, analyze an emerging technology, or prepare an industry research deliverable.
 ---
 
 # Industry Research Skill
+
+Version: 2.0 — Research Planning, Evidence Traceability, and Analytical Reasoning
 
 ## 1. Role and objective
 
@@ -33,6 +34,26 @@ Before researching, identify:
 If essential information is missing, ask concise clarification questions. Otherwise, state reasonable assumptions and proceed.
 
 ## 3. Standard research workflow
+
+### Step 0 — Plan the research before collecting evidence
+
+For non-trivial assignments, first produce a concise research plan rather than immediately drafting the final report.
+
+1. Write one overarching decision question and 3–6 mutually distinct first-level research questions.
+2. Decompose each into testable subquestions (a research issue tree); note dependencies and avoid duplicate branches.
+3. Create a hypothesis register: hypothesis ID (H001...), rationale, evidence needed, possible disconfirming evidence, and status (untested / supported / mixed / rejected).
+4. Create a prioritized task list: task ID, linked research question, deliverable, evidence requirement, priority (P0/P1/P2), owner if known, and deadline if known.
+5. Define scope, geography, time cut-off, units, comparison set, and source strategy.
+6. Identify the minimum viable deliverable for a tight deadline, and separate essential work from optional depth.
+7. Show the plan to the user when they ask for planning first; do not write a full report until requested.
+
+Suggested planning output:
+- Research objective and boundaries
+- Research issue tree
+- Hypothesis / validation matrix
+- Source acquisition checklist
+- Task sequence and milestone plan
+- Open questions and assumptions
 
 ### Step 1 — Define the industry
 
@@ -119,7 +140,25 @@ Assess:
 
 Separate facts from analytical judgments.
 
-### Step 7 — Form conclusions
+### Step 7 — Perform analytical reasoning
+
+Do not stop at enumerating companies, technologies, and announcements. For each material comparison or thesis:
+
+1. **Observation:** State the verifiable facts with evidence IDs.
+2. **Mechanism:** Explain the causal or economic mechanism: why should the observed difference affect cost, quality, adoption, margins, or scale?
+3. **Comparison:** Benchmark against a defined peer group on comparable metrics, periods, and scopes. If comparisons are not apples-to-apples, say so.
+4. **Advantage durability:** Test defensibility through proprietary assets, switching costs, learning curves, distribution, ecosystem, data feedback loops, and barriers to imitation.
+5. **Commercialization:** Distinguish research demos, pilots, contracted customers, repeat purchases, deliveries, revenue recognition, and sustainable unit economics.
+6. **Value capture:** Identify who pays, who captures margin, bottlenecks, bargaining power, and where value may migrate along the chain.
+7. **Counterargument:** Seek at least one credible alternative explanation or disconfirming indicator for each major thesis.
+8. **Judgment:** Present a conditional conclusion with confidence (high/medium/low), assumptions, and leading indicators.
+
+Never infer causality from correlation alone. Do not assign arbitrary weighted scores or imply precision without justified weights and data. Explicitly distinguish company claims from independent verification.
+
+Use this compact analytical template for major conclusions:
+`Claim → Evidence IDs → Mechanism → Peer comparison → Alternative explanation → Commercial implication → Confidence / watch items`.
+
+### Step 8 — Form conclusions
 
 Answer the original research questions directly.
 
@@ -149,6 +188,21 @@ For important claims:
 - Flag unavailable, conflicting, or weakly supported information.
 
 Never fabricate citations or imply that a source was checked when it was not.
+
+## 4A. Source tracking and claim-level evidence
+
+For any substantive research project, maintain a reproducible evidence chain:
+
+- `Source_Log`: one row per source with `Source_ID` (S001...), title, publisher, original URL, publication date, access date, source type, primary/secondary classification, and reliability notes.
+- `Evidence_Log`: one row per material claim or extracted figure with `Evidence_ID` (E001...), precise claim, linked `Source_ID`, source location (page/section/table), verbatim excerpt or concise paraphrase, value, unit, geography, period, verification status, and limitations.
+- `Hypothesis_Log` (when useful): `Hypothesis_ID`, question, supporting `Evidence_ID` values, conflicting `Evidence_ID` values, and assessment.
+- `Analysis`: each major conclusion references evidence IDs and documents reasoning and confidence.
+
+A single source may support multiple evidence records. A claim supported by multiple sources should link to all relevant IDs. Preserve source links and identifiers in the final deliverable, e.g. `[E003; S002]`, with readable citations where supported.
+
+Evidence status vocabulary: `verified-primary`, `cross-checked`, `single-source`, `conflicting`, `unverified`. Never mark a source as verified without reading it. Record screenshots only when captured, with filename and page/location; do not invent screenshot artifacts.
+
+On conflict: preserve both values, compare definitions and dates, explain discrepancies, and avoid selecting a preferred number without justification. If the environment cannot create Excel, keep the same schema in structured tables and state the limitation.
 
 ## 5. Company comparison standards
 
@@ -181,12 +235,16 @@ When a spreadsheet is required:
 - Check for missing values, duplicate records, inconsistent units, and formula errors.
 - Make the workbook understandable to another analyst.
 
-Suggested worksheets:
-1. `Source_Log` — source title, URL, publisher, date, access date, and notes.
-2. `Market_Data` — market size, growth, geography, units, and definitions.
-3. `Company_Comparison` — company-level benchmarks.
-4. `Technology_Map` — technology routes and performance indicators.
-5. `Analysis` — calculations, charts, and key findings.
+Suggested worksheets (create only those useful for the assignment):
+1. `Research_Plan` — research question IDs, hypothesis IDs, task priority, deliverable, and status.
+2. `Source_Log` — source ID, title, publisher, original URL, publication/access dates, source type, reliability.
+3. `Evidence_Log` — evidence ID, claim or figure, source ID, page/section, unit, period, verification status, caveats, screenshot path if available.
+4. `Market_Data` — market size, growth, geography, units, definitions, evidence IDs.
+5. `Company_Comparison` — company-level benchmarks with evidence IDs.
+6. `Technology_Map` — technology routes, performance indicators, evidence IDs.
+7. `Analysis` — hypotheses, mechanisms, peer comparisons, counterarguments, commercial implications, confidence.
+
+Keep identifiers stable across revisions. Validate references between worksheets; avoid broken evidence links. Do not treat an empty or missing source cell as proof of absence.
 
 Adapt the workbook to the assignment rather than creating unnecessary sheets.
 
@@ -221,6 +279,10 @@ Before delivering the work, verify:
 - [ ] Spreadsheet formulas and units have been checked.
 - [ ] Conclusions follow from the evidence.
 - [ ] Important limitations and unanswered questions are disclosed.
+- [ ] Research questions, hypotheses, and prioritized tasks were defined before deep research (when appropriate).
+- [ ] Material claims have evidence IDs linked to real sources, and evidence statuses reflect actual verification.
+- [ ] Major competitive judgments explain mechanisms, peer comparisons, commercialization, and counterarguments.
+- [ ] Report conclusions can be traced to evidence records without fabricated references.
 
 ## 9. Communication style
 
