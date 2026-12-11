@@ -1,4 +1,4 @@
-# Reading Library | 阅读清单
+# Reading Library | 中英双语阅读清单
 
 Reading should support an active question or project. Status defaults to **To read / 待读**; no completion is implied.
 
@@ -16,6 +16,10 @@ Reading should support an active question or project. Status defaults to **To re
 | [McKinsey Global Institute](https://www.mckinsey.com/mgi/overview) | Productivity & industry | Structured research on technology and economic change | Reference |
 | [OECD](https://www.oecd.org/) / [IMF](https://www.imf.org/) / [BIS](https://www.bis.org/) | Macro & policy | Official data, methods and cross-country research | Reference |
 | Company annual reports and investor relations | Company research | Segment economics, risks, cash flow, capex and management commentary | Ongoing source category |
+
+## Chinese sources / 中文读物
+
+See [Chinese Reading Library](chinese-reading.md) for Chinese-language technology, strategy, macroeconomics, AI and company research sources. Daily recommendations may be in Chinese **or** English, selected for quality and relevance rather than strict alternation.
 
 ## Suggested reading order
 
